@@ -1,10 +1,9 @@
 // src/controllers/transactionController.js
-import * as service from "../services/transactionServices.js";
+import * as service from "../services/transactionService.js";
 
 // GET /api/transactions
-export async function getAllTransactions(req, res) {
-    const transactions =
-        await service.getAllTransactions();
+export async function getTransactions(req, res) {
+    const transactions = await service.getAllTransactions();
 
     res.json(transactions);
 }
@@ -18,7 +17,7 @@ export async function getTransactionById(req, res) {
 
     if (!transaction) {
         return res.status(404).json({
-            message: "Транзакция не найдена"
+            message: "Transaction not found"
         });
     }
 
@@ -27,13 +26,19 @@ export async function getTransactionById(req, res) {
 
 // POST /api/transactions
 export async function createTransaction(req, res) {
+    try {
     const transaction =
         await service.createTransaction(req.body);
 
     res.status(201).json(transaction);
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
+        });
+    }
 }
 
-// PUT /api/transactions/:id
+// PATCH /api/transactions/:id
 export async function updateTransactionById(req, res) {
     const transaction =
         await service.updateTransactionById(

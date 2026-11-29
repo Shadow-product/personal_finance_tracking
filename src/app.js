@@ -10,6 +10,8 @@ import authRoutes from "./routes/authRoutes.js";
 import chalk from "chalk";
 import 'dotenv/config';
 
+// import { errorHandler } from "./middleware/errorHandler.js";
+
 const port = Number(process.env.PORT ?? 3000);
 
 const app = express();
@@ -25,13 +27,11 @@ app.use('/api/auth', authRoutes);
 // Обработка неизвестных маршрутов
 app.use((req, res) => {
     res.status(404).json({
-        message: "Route не найден"
+        message: "Роутер не найден"
     });
 });
 
-// app.get('/', (req, res) => {
-//     res.json({ message: "REST API для системы учёта личных финансов - Personal Finance Tracking" });
-// });
+// app.use(errorHandler);
 
 app.listen(port, () => {
     console.log(chalk.green(`Сервер запущен на порту:${port}`));

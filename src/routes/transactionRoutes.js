@@ -7,11 +7,11 @@ const router = Router();
 
 router.get(
     "/",
-    controller.getAllTransactions
+    controller.getTransactions
 );
 
 router.get(
-    "id",
+    "/:id",
     controller.getTransactionById
 );
 
