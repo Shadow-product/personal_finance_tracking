@@ -27,12 +27,12 @@ app.use('/api/auth', authRoutes);
 // Обработка неизвестных маршрутов
 app.use((req, res) => {
     res.status(404).json({
-        message: "Роутер не найден"
+        message: "Route not found"
     });
 });
 
 // app.use(errorHandler);
 
 app.listen(port, () => {
-    console.log(chalk.green(`Сервер запущен на порту:${port}`));
+    console.log(chalk.green(`Server started on port:${port}`));
 });
