@@ -34,7 +34,9 @@ export function requireAuth(req, res, next) {
         };
 
         next();
-    } catch {
+    } catch (error) {
+        console.error(error);
+
         return res.status(401).json({
             error: "Invalid or expired token"
         });
