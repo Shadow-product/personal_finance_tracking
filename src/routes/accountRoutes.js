@@ -1,33 +1,42 @@
 // src/routes/accountRoutes.js
 import { Router } from "express";
 
-import * as controller from "../controllers/categoryController.js"
+import * as controller from "../controllers/accountController.js"
 
+import {
+    requireAuth
+} from "../middleware/authMiddleware.js";
+ 
 const router = Router();
 
-// router.get(
-//     "/",
-//     controller.getAccounts
-// );
+router.get(
+    "/",
+    requireAuth,
+    controller.getAccounts
+);
 
-// router.get(
-//     "id",
-//     controller.getAccountById
-// );
+router.get(
+    "/:id",
+    requireAuth,
+    controller.getAccountById
+);
 
-// router.post(
-//     "/",
-//     controller.createAccount
-// );
+router.post(
+    "/",
+    requireAuth,
+    controller.createAccount
+);
 
-// router.patch(
-//     "/:id",
-//     controller.updateAccountById
-// );
+router.patch(
+    "/:id",
+    requireAuth,
+    controller.updateAccountById
+);
 
-// router.delete(
-//     "/:id",
-//     controller.deleteAccountById
-// );
+router.delete(
+    "/:id",
+    requireAuth,
+    controller.deleteAccountById
+);
 
 export default router;
