@@ -8,6 +8,13 @@ export function errorHandler(err, req, res, next) {
         });
     }
 
+    // Нарушение уникальности
+    if (err.code === "P2002") {
+        return res.status(409).json({
+            message: "Record already exists"
+        });
+    }
+
     // Нарушение внешнего ключа
     if (err.code === "P2003") {
         return res.status(409).json({
@@ -15,12 +22,22 @@ export function errorHandler(err, req, res, next) {
         });
     }
 
-    // Ошибка формата JSON
-    if (err instanceof SyntaxError &&
+    // Неккоректный JSON
+    if (
+        err instanceof SyntaxError &&
         err.status === 400 &&
-        "body" in err) {
+        "body" in err
+    ) {
         return res.status(400).json({
             message: "Invalid JSON"
+        });
+    }
+
+    // Пользовательские ошибки
+    if (err.status) {
+        return res.status(err.status).json({
+            message: err.message,
+            errors: err.errors || []
         });
     }
 

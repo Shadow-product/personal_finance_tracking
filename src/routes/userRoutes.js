@@ -16,6 +16,7 @@ router.get(
     "/", 
     requireAuth, 
     requireRole("admin"), 
-    controller.getUsers);
+    controller.getUsers
+);
 
 export default router;

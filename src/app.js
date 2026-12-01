@@ -10,7 +10,7 @@ import authRoutes from "./routes/authRoutes.js";
 import chalk from "chalk";
 import 'dotenv/config';
 
-// import { errorHandler } from "./middleware/errorHandler.js";
+import { errorHandler } from "./middleware/errorHandler.js";
 
 const port = Number(process.env.PORT ?? 3000);
 
@@ -31,7 +31,7 @@ app.use((req, res) => {
     });
 });
 
-// app.use(errorHandler);
+app.use(errorHandler);
 
 app.listen(port, () => {
     console.log(chalk.green(`Server started on port:${port}`));

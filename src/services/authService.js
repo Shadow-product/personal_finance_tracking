@@ -1,6 +1,7 @@
 // src/services/authService.js
 import { prisma } from "../config/prisma.js";
 import { hashPassword, verifyPassword } from "./passwordService.js";
+import { AppError } from "../utils/AppError.js";
 
 // Регистрация пользователя
 export async function registerUser({ name, email, password }) {
@@ -10,7 +11,10 @@ export async function registerUser({ name, email, password }) {
 
     // Валидация на проверку электронного адреса
     if (existing) {
-        throw new Error("The email address has been registered");
+        throw new AppError(
+            "Email already exists",
+            409
+        );
     }
 
     // Валидация на проверку обязательных полей

@@ -1,5 +1,6 @@
 // src/services/accountService.js
 import { prisma } from "../config/prisma.js";
+import { AppError } from "../utils/AppError.js";
 
 // READ - список счётов
 export async function getAllAccounts(userId) {
@@ -30,11 +31,17 @@ export async function getAccountById(id, userId) {
     });
 
     if (!account) {
-        return null;
+        throw new AppError(
+            "Account not found",
+            404
+        );
     }
 
     if (account.userId !== userId) {
-        return null;
+        throw new AppError(
+            "Forbidden",
+            403
+        );
     }
 
     return account;

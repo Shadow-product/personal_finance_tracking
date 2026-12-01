@@ -1,5 +1,6 @@
 // src/services/transactionServices.js
 import { prisma } from "../config/prisma.js";
+import { AppError } from "../utils/AppError.js"
 
 // READ - список транзакций
 export async function getAllTransactions(userId) {
@@ -30,11 +31,17 @@ export async function getTransactionById(id, userId) {
   });
 
   if (!transaction) {
-    return null;
+    throw new AppError(
+      "Transaction not found", 
+      404
+    );
   }
 
   if (transaction.userId !== userId) {
-    return null;
+    throw new AppError(
+      "Forbidden",
+      403
+    );
   }
 
   return transaction;
@@ -61,7 +68,10 @@ export async function createTransaction(data, userId) {
     });
 
     if (!category) {
-        return null;
+        throw new AppError(
+          "Category not found",
+          404
+        );
     }
 
     return prisma.transaction.create({
@@ -114,7 +124,10 @@ export async function updateTransactionById(id, userId, data) {
         });
 
         if (!category) {
-            return null;
+            throw new AppError(
+              "Category not found", 
+              404
+            );
         }
     }
 

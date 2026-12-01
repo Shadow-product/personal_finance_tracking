@@ -9,10 +9,17 @@ import {
 
 import { requireAuth } from "../middleware/authMiddleware.js";
 
+import { validate } from "../middleware/validate.js";
+
+import {
+    validateUser
+} from "../validators/userValidator.js";
+
 const router = Router();
 
 router.post(
     "/register",
+    validate(validateUser),
     register
 );
 

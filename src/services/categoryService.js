@@ -1,6 +1,7 @@
 // src/services/categoryService.js
 
 import { prisma } from "../config/prisma.js";
+import { AppError} from "../utils/AppError.js";
 
 // GET - список категорий
 export async function getAllCategories() {
@@ -37,7 +38,12 @@ export async function updateCategoryById(id, data) {
         }
     });
 
-    if (!category) return null;
+    if (!category) {
+        throw new AppError(
+            "Category not found",
+            404
+        );
+    }
 
     return prisma.category.update({
         where: {
@@ -57,7 +63,12 @@ export async function deleteCategoryById(id) {
         }
     });
 
-    if (!category) return null;
+    if (!category) {
+        throw new AppError(
+            "Category not found",
+            404
+        );
+    }
 
     return prisma.category.delete({
         where: {
