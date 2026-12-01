@@ -42,8 +42,6 @@ export async function getCurrentUser(req, res, next) {
             },
             select: {
                 id: true,
-                name: true,
-                email: true,
                 role: true
             }
         });
