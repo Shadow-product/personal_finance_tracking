@@ -11,15 +11,15 @@ async function main() {
 
     const testUsers = [
         {
-            name: "Алексей Иванов",
-            email: "alexey@example.com",
-            password: "Test12345",
+            name: "Тихон Грачёв",
+            email: "tikhon@example.com",
+            password: "Tikhon12345",
             role: "user"
         },
         {
-            name: "Дмитрий Смирнов",
-            email: "dmitry@example.com",
-            password: "Test12345",
+            name: "Александр Волков",
+            email: "aleksandr@example.com",
+            password: "Aleksandr12345",
             role: "user"
         },
         {
@@ -96,27 +96,27 @@ async function main() {
         {
             name: "Основная карта Kaspi",
             balance: 450000,
-            userEmail: "alexey@example.com"
+            userEmail: "tikhon@example.com"
         },
         {
             name: "Накопительный счёт",
             balance: 1200000,
-            userEmail: "alexey@example.com"
+            userEmail: "tikhon@example.com"
         },
         {
             name: "Наличные",
             balance: 35000,
-            userEmail: "alexey@example.com"
+            userEmail: "aleksandr@example.com"
         },
         {
             name: "Зарплатная карта",
             balance: 280000,
-            userEmail: "dmitry@example.com"
+            userEmail: "aleksandr@example.com"
         },
         {
             name: "Сберегательный счёт",
             balance: 750000,
-            userEmail: "dmitry@example.com"
+            userEmail: "tikhon@example.com"
         }
     ];
 
@@ -163,7 +163,7 @@ async function main() {
             amount: 15000,
             description: "Покупка продуктов",
             type: "expense",
-            userEmail: "alexey@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Продукты"
         },
@@ -171,7 +171,7 @@ async function main() {
             amount: 2500,
             description: "Поездка на такси",
             type: "expense",
-            userEmail: "alexey@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Транспорт"
         },
@@ -179,7 +179,7 @@ async function main() {
             amount: 8000,
             description: "Покупка билетов в кино",
             type: "expense",
-            userEmail: "alexey@example.com",
+            userEmail: "aleksandr@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Развлечения"
         },
@@ -187,7 +187,7 @@ async function main() {
             amount: 500000,
             description: "Заработная плата",
             type: "income",
-            userEmail: "alexey@example.com",
+            userEmail: "aleksandr@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Зарплата"
         },
@@ -195,7 +195,7 @@ async function main() {
             amount: 35000,
             description: "Онлайн-курс программирования",
             type: "expense",
-            userEmail: "alexey@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Образование"
         },
@@ -203,7 +203,7 @@ async function main() {
             amount: 12000,
             description: "Покупка одежды",
             type: "expense",
-            userEmail: "alexey@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Основная карта Kaspi",
             categoryName: "Покупки"
         },
@@ -211,7 +211,7 @@ async function main() {
             amount: 280000,
             description: "Заработная плата",
             type: "income",
-            userEmail: "dmitry@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Зарплата"
         },
@@ -219,7 +219,7 @@ async function main() {
             amount: 5000,
             description: "Покупка продуктов",
             type: "expense",
-            userEmail: "dmitry@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Продукты"
         },
@@ -227,7 +227,7 @@ async function main() {
             amount: 3000,
             description: "Общественный транспорт",
             type: "expense",
-            userEmail: "dmitry@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Транспорт"
         },
@@ -235,7 +235,7 @@ async function main() {
             amount: 15000,
             description: "Медицинские услуги",
             type: "expense",
-            userEmail: "dmitry@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Здоровье"
         },
@@ -243,7 +243,7 @@ async function main() {
             amount: 25000,
             description: "Выполнение проекта",
             type: "income",
-            userEmail: "dmitry@example.com",
+            userEmail: "aleksandr@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Фриланс"
         },
@@ -251,7 +251,7 @@ async function main() {
             amount: 10000,
             description: "Оплата коммунальных услуг",
             type: "expense",
-            userEmail: "dmitry@example.com",
+            userEmail: "tikhon@example.com",
             accountName: "Зарплатная карта",
             categoryName: "Коммунальные услуги"
         }
