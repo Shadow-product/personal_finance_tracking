@@ -1,5 +1,4 @@
 // src/controllers/categoryController.js
-
 import * as service from "../services/categoryService.js";
 
 // GET /api/categories
