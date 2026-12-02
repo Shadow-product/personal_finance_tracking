@@ -87,7 +87,6 @@ model Transaction {
   @@map("transactions")
 }
 
-
 ## 7. Структура проекта
 
 ```text
@@ -122,7 +121,7 @@ model Transaction {
 Предварительные условия
 - Node.js (рекомендуется версия 24+)
 - База данных PostgreSQL
-- 
+- npm
 
 ## 9. Настройка
 
@@ -238,30 +237,35 @@ User — авторизованный пользователь с ролью `us
 
 Admin — авторизованный пользователь с ролью `admin`
 
+```
 ## 12. REST API
 - GET / - корень маршрута
+
 - GET /api/transactions/ - Список транзакций
 - GET /api/transactions/:id - Получить транзакцию по ID
 - POST /api/transactions/ - Создание транзакции
 - PATCH /api/transactions/:id - Частичное изменение транзакции
 - DELETE /api/transactions/:id - Удаление транзакции
+
 - GET /api/categories/ - Список категорий
 - GET /api/categories/:id - Получить категорию по ID
 - POST /api/categories/ - Создание категории
 - PATCH /api/categories/ - Частичное изменение категории
 - DELETE /api/categories/:id - Удаление категории
+
 - GET /api/accounts/ - Список счётов
 - GET /api/accounts/:id - Получить счёт по ID
 - POST /api/accounts/ - Создание счёта
 - PATCH /api/accounts/ - Частичное изменение счёта
 - DELETE /api/accounts/:id - Удаление счёта
+
 - GET /api/users/ - Список всех пользователей
 - GET /api/users/me - Получить информацию о пользователя
+
 - POST /api/auth/register - Создать пользователя
 - POST /api/auth/login - Войти в аккаунт
 - GET /api/auth/me - Получить информацию о пользователе (роль)
 
-```
 ## 13. Документация API
 
 **Base URL:**
@@ -1092,60 +1096,64 @@ Authorization: Bearer <JWT>
 | 404 Not Found | Запрашиваемый ресурс не найден |
 | 500 Internal Server Error | Внутренняя ошибка сервера |
 
-**Примечание:** Все примеры запросов и ответов 
+**Примечанwие:** Все примеры запросов и ответов 
 приведены для демонстрации структуры API. 
-Фактические поля и ответы должны соответствовать 
-реализации проекта.
 
 ## 14. Примеры ошибки 401 Unauthorized
 
-Запрос без JWT-токена
+### Запрос без JWT-токена
 
 Запрос:
-
+```http
 GET /api/accounts/
+```
 
 Ответ:
 
 Код состояния: 401 Unauthorized
-
+```json
 {
   "error": "Authenfication required"
 }
+```
 
-Запрос с недействительным JWT-токеном
+### Запрос с недействительным JWT-токеном
 
 Запрос:
-
+```http
 GET /api/accounts/
 Authorization: Bearer invalid_token
+```
 
 Ответ:
 
 Код состояния: 401 Unauthorized
-
+```json
 {
   "error": "Invalid token"
 }
+```
 
 ## 15. Примеры ошибки 403 Forbidden
 
-Ограничение доступа для пользователя с ролью user
+### Ограничение доступа для пользователя с ролью user
 
 Пользователь с ролью user пытается получить доступ к маршруту со списком всех пользователей.
 
 Запрос:
-
+```http
 GET /api/users/
 Authorization: Bearer <user_token>
+```
 
 Ответ:
 
 Код состояния: 403 Forbidden
-
+```json
 {
   "error": "Forbidden"
 }
+```
 
 ## 16. Примечания по безопасности (Security Notes)
 
