@@ -24,7 +24,7 @@ app.use('/api/accounts', accountRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/auth', authRoutes);
 
-// GET / маршрут корня проекта
+// GET / маршрут корня маршрута
 app.get('/', (req, res) => {
     res.send("REST API для системы учёта личных финансов (Personal Finance Tracking)")
 });
