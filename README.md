@@ -144,9 +144,9 @@ npm install
 
 9.4. Выполнить миграции базы данных:
 ```bash
-npx prisma migrate deploy
+npx prisma migrate dev
 ```
-9.5. (Необязательно) Заполните базу данных:
+9.5. Для проверки заполните базу данных тестовыми данными:
 ```bash
 npx prisma@7 db seed
 ```
