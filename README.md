@@ -37,7 +37,9 @@ https://personal-finance-tracking-nno3.onrender.com
 ## 5. ER Diagran
 ![ER Diagram](docs/er-diagram.jpeg)
 
-## 6. Модели базы данных   
+## 6. Модели базы данных  
+
+```text
 // ./prisma/schema.prisma
 
 model User {
@@ -86,6 +88,7 @@ model Transaction {
 
   @@map("transactions")
 }
+```
 
 ## 7. Структура проекта
 
