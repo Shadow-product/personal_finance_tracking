@@ -161,6 +161,35 @@ npm run dev
 ## 10 JWT Аутенфикация
 API использует JWT (JSON Web Token) для доступа к защищённым маршрутам.
 
+### Регистрация пользователя
+
+Выполните регистрацию:
+
+POST /api/auth/register
+
+Request Body:
+
+``` json
+{
+    "name": "Aleksandr Volkov",
+    "email": "aleksandr@example.com",
+    "password": "passwordexample1234"
+}
+```
+
+Успешный ответ:
+
+```json
+{
+  "message": "User registered successfully",
+  "user": {
+    "id": 1,
+    "email": "aleksandr@example.com",
+    "role": "user"
+  }
+}
+```
+
 ### Получение токена
 
 Выполните вход:
